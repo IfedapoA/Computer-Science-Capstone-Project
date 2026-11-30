@@ -2,6 +2,8 @@
 
 This folder contains the **Degree Tracker** desktop application. It needs **Docker** for its MySQL database (nothing else to install).
 
+**Full instructions:** open **`DegreeTracker_User_Guide.pdf`** (or the `.html` version) in this folder. It walks through a complete advising session with screenshots. The `samples` folder holds fictional practice files used in the guide.
+
 ## 1. One-time: install Docker
 Docker Desktop (Windows / macOS) or Docker Engine (Linux): https://docs.docker.com/get-docker/ - then start it.
 

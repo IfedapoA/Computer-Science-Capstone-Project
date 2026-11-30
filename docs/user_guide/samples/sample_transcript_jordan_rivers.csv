@@ -1,0 +1,19 @@
+student_email,course_code,term,year,status,grade,transfer,title,credits
+jordan.rivers@example.edu,CSC 151,Fall,2024,Completed,A,yes,Introduction to Computer Science I,3
+jordan.rivers@example.edu,MAT 210,Fall,2024,Completed,B+,yes,Discrete Mathematics,3
+jordan.rivers@example.edu,ENG 101,Fall,2024,Completed,A-,yes,English Composition I,3
+jordan.rivers@example.edu,HIS 120,Fall,2024,Completed,B,yes,World Civilizations to 1500,3
+jordan.rivers@example.edu,CMSCI 125,Spring,2025,Completed,B+,,Introduction to Computer Science II,3
+jordan.rivers@example.edu,CYBER 100,Spring,2025,Completed,A,,Foundations of Cybersecurity,3
+jordan.rivers@example.edu,FSYM 101,Spring,2025,Completed,A-,,First-Year Symposium,3
+jordan.rivers@example.edu,MATH 247,Spring,2025,Completed,B,,Calculus I,4
+jordan.rivers@example.edu,CMSCI 256,Fall,2025,Completed,B,,Principles of Software Development,3
+jordan.rivers@example.edu,CYBER 260,Fall,2025,Completed,B+,,Networking Administration,3
+jordan.rivers@example.edu,PHIL 103,Fall,2025,Completed,B+,,,3
+jordan.rivers@example.edu,WCIV 102,Fall,2025,Completed,B,,,3
+jordan.rivers@example.edu,CYBER 261,Spring,2026,Completed,A-,,Unix and Windows Operating Systems,3
+jordan.rivers@example.edu,THEOL 220,Spring,2026,Completed,A-,,Foundations of Theology,3
+jordan.rivers@example.edu,AMER 202,Spring,2026,Completed,B,,America in the World,3
+jordan.rivers@example.edu,CMSCI 254,Fall,2026,In Progress,,,Data Structures and Algorithms,3
+jordan.rivers@example.edu,CMSCI 277,Fall,2026,In Progress,,,Computer Systems,3
+sam.unknown@example.edu,CMSCI 120,Fall,2026,In Progress,,,,3

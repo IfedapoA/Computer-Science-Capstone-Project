@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degree Tracker User Guide</title>
+<style>
+  :root {
+    --navy: #1f3a5f; --blue: #2f5fa7; --ink: #1d2430; --muted: #5b6676; --line: #d5dce6; --paper: #ffffff;
+    --soft: #f3f6fa; --tip: #e8f4ec; --tip-line: #4c9f70; --warn: #fff4d6; --warn-line: #e0a526; --stop: #fde8e6; --stop-line: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 0 16px 64px; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; }
+  h2 { font-size: 1.6rem; margin: 2.4em 0 .5em; padding-bottom: .3em; border-bottom: 3px solid var(--navy); }
+  h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; }
+  h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+  p, li { max-width: 72ch; }
+  a { color: var(--blue); }
+  code, .kbd { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .9em; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; }
+  .ui { font-weight: 600; color: #123; white-space: nowrap; }
+  .tab { font-weight: 600; color: var(--navy); white-space: nowrap; }
+
+  /* cover */
+  .cover { background: var(--navy); color: #fff; padding: 56px 16px 44px; }
+  .cover .in { max-width: 920px; margin: 0 auto; }
+  .cover h1 { color: #fff; font-size: 2.4rem; margin: 0 0 .2em; }
+  .cover p { color: #d6e0ee; margin: .2em 0; max-width: none; }
+  .cover .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: #a9bcd6; }
+
+  /* boxes */
+  .note { border-left: 5px solid; border-radius: 6px; padding: 10px 14px; margin: 1em 0; }
+  .note > :first-child { margin-top: 0; } .note > :last-child { margin-bottom: 0; }
+  .tip { background: var(--tip); border-color: var(--tip-line); }
+  .important { background: var(--warn); border-color: var(--warn-line); }
+  .stop { background: var(--stop); border-color: var(--stop-line); }
+  .note b.label { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+
+  /* steps */
+  ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 2.4em; margin: .55em 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .05em; width: 1.65em; height: 1.65em; border-radius: 50%;
+    background: var(--blue); color: #fff; font-weight: 700; font-size: .85em; display: flex; align-items: center; justify-content: center; }
+
+  /* figures */
+  figure { margin: 1.2em 0 1.6em; break-inside: avoid; page-break-inside: avoid; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 1px 4px rgba(20,40,70,.08); }
+  figure.dialog img { max-width: min(100%, 560px); }
+  figure.small img { max-width: min(100%, 440px); }
+  figure.page img { max-width: min(100%, 520px); }
+  figcaption { color: var(--muted); font-size: .88rem; margin-top: .45em; }
+  figcaption b { color: var(--ink); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .pair figure { margin: 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } .cover h1 { font-size: 1.8rem; } }
+
+  /* tables */
+  .tbl { width: 100%; overflow-x: auto; margin: 1em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .swatch { display: inline-block; width: 1.1em; height: 1.1em; border: 1px solid #b9c2cf; border-radius: 3px; vertical-align: -.2em; margin-right: .35em; }
+
+  /* contents */
+  nav.toc { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; margin: 28px 0; }
+  nav.toc h2 { border: 0; margin: 0 0 .4em; padding: 0; font-size: 1.2rem; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2 300px; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; margin: .15em 0; }
+  nav.toc ol ol { columns: 1; font-size: .9em; padding-left: 1.1em; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 1em 0; font-size: .9rem; }
+  .flow span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-weight: 600; color: var(--navy); }
+  .flow i { color: var(--muted); font-style: normal; }
+  .checklist li { list-style: "\2610  "; }
+  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 12px; }
+
+  @page { size: Letter; margin: 16mm 14mm; }
+  @media print {
+    body { font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    .cover { padding: 40px 28px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { break-before: page; page-break-before: always; }
+    h2.keep, nav.toc h2 { break-before: auto; page-break-before: auto; }
+    h3, h4 { break-after: avoid; page-break-after: avoid; }
+    th, .note, ol.steps > li::before, .swatch, .flow span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+    figure img { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="in">
+    <p class="kicker">Mount Saint Mary's University &middot; Academic Advising</p>
+    <h1>Undergraduate Degree Tracker</h1>
+    <p style="font-size:1.25rem">User Guide: running a full advising session</p>
+    <p style="margin-top:14px">Version 1.0 &middot; for advisors</p>
+  </div>
+</header>
+
+<main>
+
+<h2 class="keep" id="about">About this guide</h2>
+<p>The Degree Tracker is a desktop program for academic advisors. In one meeting you can see what a student has taken. You can also see
+where they stand on every major, minor and CORE requirement, work out their transfer credit, plan the semesters ahead, and try
+"what if" changes. At the end you give the student a PDF advising report.</p>
+<p>The chapters follow the order of a real advising session:</p>
+<div class="flow">
+  <span>Sign in</span><i>&rarr;</i><span>Meet your advisees</span><i>&rarr;</i><span>Class schedule</span><i>&rarr;</i>
+  <span>Transcript</span><i>&rarr;</i><span>Degree progress</span><i>&rarr;</i><span>Semester plan</span><i>&rarr;</i>
+  <span>Transfer credit</span><i>&rarr;</i><span>Graduation &amp; What-If</span><i>&rarr;</i><span>Advising report</span>
+</div>
+<p>Chapters 12 and 13 then cover the reference tabs (CORE, majors and minors, prerequisites) and how your data is kept safe.
+<a href="#checklist">Appendix A</a> is a one-page checklist to keep beside you during meetings.</p>
+<div class="note tip"><b class="label">About the examples</b>
+<p>Every student, grade and instructor in this guide is <b>fictional</b>. The <code>samples</code> folder that comes with this guide
+has the same practice files used in the pictures, so you can follow along. Use them with the demo version of the program
+(<code>Start-DegreeTracker-DEMO.bat</code>) so that your real records stay clean.</p></div>
+
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+  <li><a href="#start">Starting the program</a></li>
+  <li><a href="#account">Creating an account and signing in</a></li>
+  <li><a href="#window">The main window at a glance</a></li>
+  <li><a href="#advisees">Meeting your advisees</a>
+    <ol><li><a href="#search">Searching</a></li><li><a href="#add">Adding a student</a></li><li><a href="#delete">Deleting a student</a></li></ol></li>
+  <li><a href="#schedule">Planning the semester's class schedule</a>
+    <ol><li><a href="#csvtab">The CSV Import tab</a></li><li><a href="#import-schedule">Importing the schedule</a></li><li><a href="#offerings">Checking it</a></li></ol></li>
+  <li><a href="#transcript">Importing a student's transcript</a></li>
+  <li><a href="#progress">Degree progress</a>
+    <ol><li><a href="#core-mark">Mark selected satisfied / Clear mark</a></li><li><a href="#programs">Programs &amp; Substitutions</a></li></ol></li>
+  <li><a href="#semester">Semester-by-semester planning</a>
+    <ol><li><a href="#semplan">Semester Plan</a></li><li><a href="#editor">Schedule Editor</a></li></ol></li>
+  <li><a href="#transfer">Transfer planning</a></li>
+  <li><a href="#graduation">Graduation and What-If</a></li>
+  <li><a href="#report">The advising report: e-mailing it to the student</a></li>
+  <li><a href="#reference">The reference tabs</a>
+    <ol><li><a href="#ref-transfer">Transfer Equivalencies</a></li><li><a href="#ref-core">CORE Curriculum</a></li>
+        <li><a href="#ref-programs">Majors &amp; Minors</a></li><li><a href="#ref-prereq">Prerequisites</a></li></ol></li>
+  <li><a href="#safety">Safety and backups</a></li>
+  <li><a href="#appendix">Appendices: checklist, CSV formats, troubleshooting, colours</a></li>
+</ol>
+</nav>
+
+<!-- ======================================================================= 1 -->
+<h2 id="start">1. Starting the program</h2>
+<p>The Degree Tracker keeps its records in a small database that runs inside <b>Docker Desktop</b>. Docker is a free program you
+install once. After that, the start file switches the database on for you each time.</p>
+<h3>One-time setup</h3>
+<ol class="steps">
+  <li>Install <b>Docker Desktop</b> from <code>docs.docker.com/get-docker</code> and start it. You will see a whale icon near the clock when it is running.</li>
+  <li>Unzip the <code>DegreeTracker-Windows.zip</code> download into a folder that you keep, for example <code>Documents\DegreeTracker</code>.
+      Keep every file in that folder together.</li>
+</ol>
+<h3>Every day</h3>
+<ol class="steps">
+  <li>Make sure Docker Desktop is running.</li>
+  <li>Double-click <code>Start-DegreeTracker.bat</code>. A black window says "Starting the database...". The first start takes about a minute
+      because it downloads the database. After that it takes a few seconds.</li>
+  <li>The sign-in window opens (next chapter).</li>
+</ol>
+<div class="note important"><b class="label">Windows security message</b>
+<p>The first time, Windows may say <i>"Windows protected your PC"</i> because the program is not code-signed. Choose
+<span class="ui">More info</span> &rarr; <span class="ui">Run anyway</span>. On a Mac, right-click the app and choose <span class="ui">Open</span> the first time.</p></div>
+<div class="note tip"><b class="label">Practice copy</b>
+<p><code>Start-DegreeTracker-DEMO.bat</code> starts the program with three fictional students (sign in as <code>advisor@example.edu</code>).
+It is a safe way to learn. When you work with real students, use <code>Start-DegreeTracker.bat</code>.</p></div>
+
+<!-- ======================================================================= 2 -->
+<h2 id="account">2. Creating an account and signing in</h2>
+<p>Each advisor signs in with their university e-mail address. There is no password: the program and its data stay on your own computer.</p>
+
+<h3>Creating your advisor account (first time only)</h3>
+<p>On a new installation the sign-in window says <i>"First time here? Press 'Create advisor account...' to set yourself up."</i></p>
+<figure class="small"><img src="images/01_login_first_time.png" alt="Sign-in window with the first-time message">
+<figcaption><b>Figure 2.1</b> The sign-in window the first time the program is used.</figcaption></figure>
+<ol class="steps">
+  <li>Click <span class="ui">Create advisor account...</span>.</li>
+  <li>Type your <b>First name</b>, <b>Last name</b> and university <b>E-mail</b>.</li>
+  <li>Click <span class="ui">Save</span>. The sign-in window now says <i>"Account created. You can now sign in."</i></li>
+</ol>
+<figure class="small"><img src="images/02_create_account.png" alt="Create advisor account dialog">
+<figcaption><b>Figure 2.2</b> Creating an advisor account. All three boxes are required, and the e-mail must be a valid address.</figcaption></figure>
+
+<h3>Signing in</h3>
+<ol class="steps">
+  <li>Type your e-mail in <b>Advisor e-mail</b>.</li>
+  <li>Click <span class="ui">Sign in</span> or press <span class="kbd">Enter</span>.</li>
+</ol>
+<figure class="small"><img src="images/03_sign_in.png" alt="Signing in">
+<figcaption><b>Figure 2.3</b> Signing in. If the program says <i>"No advisor found with that e-mail"</i>, check the spelling or create the account first.</figcaption></figure>
+<p>Colleagues who share the computer each create their own account. A student's record shows which advisor they belong to.</p>
+
+<!-- ======================================================================= 3 -->
+<h2 id="window">3. The main window at a glance</h2>
+<figure><img src="images/04_main_window.png" alt="Main window with the Advisees tab">
+<figcaption><b>Figure 3.1</b> The main window. Ten tabs run across the top. The bottom line shows who is signed in.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th style="width:26%">Tab</th><th>What you use it for</th><th style="width:16%">Chapter</th></tr>
+<tr><td class="tab">Advisees</td><td>Your student list and each student's dashboard (degree progress, plans, transfer credit, graduation, report).</td><td><a href="#advisees">4</a>, <a href="#progress">7</a>&ndash;<a href="#report">11</a></td></tr>
+<tr><td class="tab">CSV Import</td><td>Bring in class schedules, transcripts, new students and outside majors/minors from spreadsheet (CSV) files.</td><td><a href="#csvtab">5</a></td></tr>
+<tr><td class="tab">J1 PDF to CSV</td><td>Read a student's J1 transcript/advising-worksheet PDF and import it.</td><td><a href="#pdf">6</a></td></tr>
+<tr><td class="tab">Courses</td><td>Every course the program knows, by department.</td><td><a href="#offerings">5</a></td></tr>
+<tr><td class="tab">Semester Offerings</td><td>The imported class schedule: sections, days, times, rooms, instructors, seats.</td><td><a href="#offerings">5</a></td></tr>
+<tr><td class="tab">Transfer Equivalencies</td><td>Every transfer-course decision you have made, for all students.</td><td><a href="#ref-transfer">12</a></td></tr>
+<tr><td class="tab">CORE Curriculum</td><td>The university CORE requirements and the courses that satisfy them.</td><td><a href="#ref-core">12</a></td></tr>
+<tr><td class="tab">Majors &amp; Minors</td><td>Programs and their required/elective courses, by catalog year.</td><td><a href="#ref-programs">12</a></td></tr>
+<tr><td class="tab">Prerequisites</td><td>Which courses must come before which.</td><td><a href="#ref-prereq">12</a></td></tr>
+<tr><td class="tab">Backup</td><td>Safety copies of all data, and restoring them.</td><td><a href="#safety">13</a></td></tr>
+</table></div>
+<p>The <span class="ui">Session</span> menu (top left) has <span class="ui">Log out</span>, which returns to the sign-in window, and
+<span class="ui">Quit</span>, which closes the program.</p>
+
+<!-- ======================================================================= 4 -->
+<h2 id="advisees">4. Meeting your advisees</h2>
+<p>The <span class="tab">Advisees</span> tab is where every meeting starts. The left side is the student list. The right side is the
+dashboard of the student you click.</p>
+<ul>
+  <li>The drop-down at the top switches between <span class="ui">My advisees</span> (students assigned to you) and <span class="ui">All students</span>.</li>
+  <li>The list shows each student's <b>name</b>, <b>programs</b> (majors/minors) and <b>catalog year</b>. The catalog year is the set of requirements the student follows.</li>
+  <li>The line under the list counts what you see, for example <i>"1 of 6 students"</i> while a search is active.</li>
+</ul>
+
+<h3 id="search">Searching by name, e-mail or program</h3>
+<p>Type in the <b>Search name, e-mail or program...</b> box. The list narrows as you type. Capital letters do not matter, and part of a word is enough.</p>
+<div class="pair">
+<figure><img src="images/06_search_name.png" alt="Search by name"><figcaption><b>Figure 4.1</b> By <b>name</b>: <code>Rivers</code>.</figcaption></figure>
+<figure><img src="images/07_search_email.png" alt="Search by e-mail"><figcaption><b>Figure 4.2</b> By <b>e-mail</b>: <code>pia@</code>.</figcaption></figure>
+</div>
+<figure><img src="images/08_search_program.png" alt="Search by program">
+<figcaption><b>Figure 4.3</b> By <b>program</b>: <code>Cyber</code> lists every Cybersecurity student. Program codes work too, for example <code>Data</code> or <code>Math-M</code>.
+Clear the box to see everyone again.</figcaption></figure>
+
+<h3 id="add">Adding a student</h3>
+<ol class="steps">
+  <li>Click <span class="ui">Add student</span> (blue, under the list).</li>
+  <li>Fill in <b>First name</b>, <b>Last name</b> and <b>E-mail</b>. The e-mail is how the program recognises the student in transcript files, so use their university address.</li>
+  <li>Choose the <b>Catalog year</b>, usually the year the student entered.</li>
+  <li>Check that <b>Advisor</b> shows your name.</li>
+  <li>Tick the student's <b>Programs</b>: every major and minor they have declared. Programs from other departments are marked <i>[outside department]</i>.</li>
+  <li>Click <span class="ui">Save</span>. The student appears in the list and is selected.</li>
+</ol>
+<figure class="dialog"><img src="images/05_add_student.png" alt="Add student dialog">
+<figcaption><b>Figure 4.4</b> Adding Jordan Rivers, a Computer Science and Cybersecurity double major on the 2025&ndash;2026 catalog.</figcaption></figure>
+<div class="note tip"><b class="label">Many students at once</b>
+<p>For a whole new group, import a roster file instead of adding students one by one. See <a href="#csvtab">The CSV Import tab</a>, file type <i>Student roster</i>.</p></div>
+
+<h3 id="delete">Deleting a student</h3>
+<ol class="steps">
+  <li>Click the student in the list.</li>
+  <li>Click <span class="ui">Delete</span> (red, under the list).</li>
+  <li>Read the message and click <span class="ui">Yes</span> to confirm, or <span class="ui">No</span> to keep the student.</li>
+</ol>
+<div class="pair">
+<figure><img src="images/09a_delete_selected.png" alt="Student selected"><figcaption><b>Figure 4.5</b> Select the student first.</figcaption></figure>
+<figure><img src="images/09_delete_confirm.png" alt="Delete confirmation"><figcaption><b>Figure 4.6</b> The program always asks before deleting.</figcaption></figure>
+</div>
+<div class="note important"><b class="label">What deleting removes</b>
+<p>Deleting removes the student <b>and all of their course records, notes and substitutions</b>. The program takes a safety backup first,
+so a mistake can be undone from the <span class="tab">Backup</span> tab (<a href="#restore">chapter 13</a>).</p></div>
+
+<!-- ======================================================================= 5 -->
+<h2 id="schedule">5. Planning the semester's class schedule</h2>
+<div class="note stop"><b class="label">Do this first, before importing any transcript</b>
+<p>At the start of each registration period, import the class schedule for the semester your students are registering for.
+In November, for example, import the Spring schedule. Do this <b>before</b> you import transcripts or meet students, because:</p>
+<ul>
+  <li>the <b>graduation plan</b> then suggests only courses that are really offered that semester, instead of guessing from the catalog;</li>
+  <li>the <b>advising report</b> can list real sections, days, times, rooms and open seats;</li>
+  <li>courses that are new this semester are added to the catalog, so transcripts that mention them import cleanly.</li>
+</ul>
+<p>If you skip it, the report shows <i>"The ... schedule is not loaded"</i> where the class times should be.</p></div>
+
+<h3 id="csvtab">The CSV Import tab: four kinds of file</h3>
+<p>CSV is the "comma-separated values" format that Excel can save (<span class="ui">File &rarr; Save As &rarr; CSV UTF-8</span>).
+The <span class="tab">CSV Import</span> tab reads four kinds of CSV file. Pick the kind in <b>File type</b>:</p>
+<div class="tbl"><table>
+<tr><th style="width:30%">File type</th><th>What it brings in</th><th style="width:22%">Usually</th></tr>
+<tr><td><b>Semester course offerings</b> (e.g. fall.csv)</td><td>The registrar's class schedule: every section with days, times, room, instructor, seats.</td><td>Once per semester, first</td></tr>
+<tr><td><b>Transcripts / schedules</b></td><td>Courses students have completed, are taking, or plan to take. One file can hold many students.</td><td>Before each meeting</td></tr>
+<tr><td><b>Student roster</b> (new students)</td><td>New students, with catalog year, programs and advisor.</td><td>Start of the year</td></tr>
+<tr><td><b>Outside majors / minors</b> (programs)</td><td>A program from another department, such as a Music minor, and its courses.</td><td>When needed</td></tr>
+</table></div>
+<p>Every file type uses the same two-step method:</p>
+<ol class="steps">
+  <li>Choose the <b>File type</b>.</li>
+  <li>Click <span class="ui">Browse...</span> and pick the CSV file.</li>
+  <li>Click <span class="ui">1. Validate file</span>. Nothing is saved yet. The program checks every row and reports, for example, <i>"18 rows read: 17 valid, 1 rejected"</i>.</li>
+  <li>Read the <b>Rejected rows</b> table. It gives the line number in the file and the problem. Fix those lines in Excel and validate again, or carry on without them.</li>
+  <li>Click <span class="ui">2. Import valid rows</span>. If any rows were rejected, the program asks you to confirm that they will be skipped.
+      A backup is taken automatically before anything changes.</li>
+</ol>
+<div class="note tip"><b class="label">Not sure what columns a file needs?</b>
+<p>Choose the file type and click <span class="ui">Save CSV template...</span>. This saves an empty file with the correct column headings
+and one example row. Open it in Excel and fill it in. All four layouts are also in <a href="#csv-formats">Appendix B</a>.</p></div>
+
+<h3 id="import-schedule">Importing the semester's class schedule</h3>
+<ol class="steps">
+  <li>Open the <span class="tab">CSV Import</span> tab and set <b>File type</b> to <span class="ui">Semester course offerings (e.g. fall.csv)</span>.</li>
+  <li><span class="ui">Browse...</span> to the registrar's schedule file.</li>
+  <li>Leave <b>Semester</b> on <span class="ui">Detect from the file</span>. The program reads the start dates. You can choose Fall/Spring/Summer and the year yourself if needed.</li>
+  <li>Click <span class="ui">1. Validate file</span> and read the yellow summary. It names the semester and counts the courses, sections and departments.</li>
+  <li>Read the <b>Differences</b> box. It lists courses whose catalog information disagrees with the real schedule, for example
+      <i>"your catalog says it is not offered in Spring 2027, but it IS in this schedule"</i>. These are worth checking. The program uses the real schedule for that semester.</li>
+  <li>Click <span class="ui">2. Import valid rows</span>.</li>
+</ol>
+<figure><img src="images/10_import_schedule.png" alt="Validated Spring 2027 schedule">
+<figcaption><b>Figure 5.1</b> A validated Spring 2027 schedule: 69 sections, none rejected. Lab and recitation sections (codes ending in <code>-L</code> or <code>-R</code>) are recognised automatically.</figcaption></figure>
+<div class="note important"><b class="label">Importing again replaces only that semester</b>
+<p>If the registrar sends an updated file, import it again. The new file <b>replaces</b> that one semester's schedule, and other semesters are not touched.</p></div>
+
+<h3 id="offerings">Checking the schedule: Semester Offerings and Courses tabs</h3>
+<p>The <span class="tab">Semester Offerings</span> tab shows the imported schedule:</p>
+<ul>
+  <li><b>Semester</b> chooses which imported semester to show. <b>Department</b> and the search box narrow the list.</li>
+  <li>Click a course to see its <b>sections</b> underneath: lecture/lab, days, time, room, instructor, seats taken/capacity and dates.</li>
+  <li><span class="ui">Delete this semester's offerings</span> removes a whole semester's schedule (backup first; the courses stay in the catalog).</li>
+</ul>
+<figure><img src="images/14_semester_offerings.png" alt="Semester Offerings tab">
+<figcaption><b>Figure 5.2</b> Spring 2027 offerings, with the sections of CMSCI 120 (two lectures and a lab).</figcaption></figure>
+<p>The <span class="tab">Courses</span> tab lists every course by department. Use <span class="ui">Add course</span>, <span class="ui">Edit selected</span>
+(or double-click) and <span class="ui">Delete selected</span> to keep it correct. The <b>Offered</b> setting (Fall / Spring / Both) and notes such as
+<i>"Spring of odd years"</i> are used when the program plans semesters that have no imported schedule. The program refuses to delete a course that a student,
+program or prerequisite still uses.</p>
+<figure><img src="images/15_courses_tab.png" alt="Courses tab">
+<figcaption><b>Figure 5.3</b> The Courses tab, filtered to <code>CMSCI</code>.</figcaption></figure>
+
+<!-- ======================================================================= 6 -->
+<h2 id="transcript">6. Importing a student's transcript</h2>
+<div class="note stop"><b class="label">Two rules</b>
+<ol>
+  <li><b>The class schedule comes first.</b> Import the current semester's schedule (<a href="#import-schedule">chapter 5</a>) before any transcript.</li>
+  <li><b>The student must already be on the Advisees list.</b> A transcript is matched to a student by e-mail. If the e-mail is not on the list,
+      the row is rejected with <i>"Unknown student"</i>. Add the student first (<a href="#add">chapter 4</a>), then import.</li>
+</ol></div>
+<p>A transcript can come in as a <b>CSV file</b> (Option A) or as a <b>J1 PDF</b> (Option B).</p>
+
+<h3>Option A: a CSV transcript</h3>
+<ol class="steps">
+  <li>In <span class="tab">CSV Import</span>, choose <b>File type</b> <span class="ui">Transcripts / schedules</span>.</li>
+  <li>Leave <span class="ui">Add courses missing from the catalog</span> ticked, so transfer courses and courses from other departments are created automatically.</li>
+  <li><span class="ui">Browse...</span> to the file, then click <span class="ui">1. Validate file</span>.</li>
+  <li>Check the rejected rows. In Figure 6.1, line 19 belongs to <code>sam.unknown@example.edu</code>, who is not on the Advisees list, so it is refused.</li>
+  <li>Click <span class="ui">2. Import valid rows</span>.</li>
+</ol>
+<figure><img src="images/13_import_transcript.png" alt="Transcript validation with one rejected row">
+<figcaption><b>Figure 6.1</b> Jordan Rivers' transcript: 17 valid rows and 4 new transfer courses. One row is refused because that student is not on the Advisees list.</figcaption></figure>
+<p>Rows marked <code>transfer = yes</code> are treated as transfer credit. You decide what they count as in <a href="#transfer">chapter 9</a>.
+Importing the same course and term again updates the row instead of duplicating it. That makes it safe to re-import an updated transcript.</p>
+
+<h3 id="pdf">Option B: a J1 PDF (the J1 PDF to CSV tab)</h3>
+<ol class="steps">
+  <li>Open <span class="tab">J1 PDF to CSV</span> and click <span class="ui">Choose PDF...</span>.</li>
+  <li>Check the <b>Student</b> box. Only students on the Advisees list appear, and the program picks the one whose name is printed on the PDF if it can.</li>
+  <li>Click <span class="ui">1. Read PDF</span>. Every course line appears in an editable table.</li>
+  <li><b>Review every row.</b> Rows with a <b>Review note</b> (highlighted) are unticked until you check them. Correct any cell by clicking on it.
+      <span class="ui">Add row</span> and <span class="ui">Remove selected row</span> fix missing or extra lines.</li>
+  <li>Click <span class="ui">2b. Import into this student now</span> (a backup is taken first). To keep a copy, click <span class="ui">2a. Save as CSV...</span> and import it later from the CSV Import tab.</li>
+</ol>
+<figure><img src="images/13a_pdf_import.png" alt="J1 PDF review table">
+<figcaption><b>Figure 6.2</b> A J1 transcript PDF read into the review table. The summary says how many rows are ready and how many need your attention.</figcaption></figure>
+<div class="note important"><b class="label">Safety checks</b>
+<p>If the name on the PDF does not match the student you selected, the program warns you before it puts one person's courses on another.
+<span class="ui">Show raw text...</span> shows exactly what the program read. Scanned (photographed) PDFs cannot be read: ask for the text version from J1.
+Everything is processed on your computer, and nothing is sent over the internet.</p></div>
+
+<!-- ======================================================================= 7 -->
+<h2 id="progress">7. Degree progress</h2>
+<p>Click a student on the <span class="tab">Advisees</span> tab. Their name, e-mail, catalog year and programs appear at the top right, and six tabs open beneath:</p>
+<p><span class="tab">Degree Progress</span> &middot; <span class="tab">Semester Plan</span> &middot; <span class="tab">Transfer Credit</span> &middot;
+<span class="tab">Schedule Editor</span> &middot; <span class="tab">Programs &amp; Substitutions</span> &middot; <span class="tab">Graduation &amp; What-If</span></p>
+
+<h3>Reading the Degree Progress tab</h3>
+<figure><img src="images/16_degree_progress.png" alt="Degree Progress tab">
+<figcaption><b>Figure 7.1</b> Degree Progress for Jordan Rivers. Each major has its own box with a progress bar and a course table.</figcaption></figure>
+<ul>
+  <li>The <b>yellow banner</b> gives the number of distinct major/minor courses still needed. It also lists courses that count toward more than one program.</li>
+  <li>Each <b>program box</b> has a progress bar (<i>"done + in progress of total requirements"</i>) and a table of every requirement.</li>
+  <li><b>Type</b> says whether a course is required by the program (<i>Core</i>) or an <i>Elective</i>. Here "Core" means <i>required for the major</i>.
+      It is not the university CORE curriculum, which has its own box further down.</li>
+  <li><b>Also counts toward</b> shows when one course meets requirements in several programs. This matters most for double majors.</li>
+  <li>Row colours: <span class="swatch" style="background:#d9f2e0"></span>Completed, <span class="swatch" style="background:#fff0c9"></span>In Progress,
+      <span class="swatch" style="background:#dbe8ff"></span>Planned, white = still needed.</li>
+  <li>Under a program, <b>Elective options</b> lists the courses that can fill the remaining electives.</li>
+</ul>
+
+<h3 id="core-mark">The CORE Curriculum box: Mark selected satisfied and Clear mark</h3>
+<p>Scroll down to the <b>CORE Curriculum</b> box. It shows every university CORE requirement, when to take it, which course satisfied it, and notes.
+Most rows are filled in automatically from the transcript. Some situations need your judgement instead: a language placement waiver, a special permission,
+or two courses together that count as one. For those, mark the requirement satisfied yourself.</p>
+<figure><img src="images/17_core_selected.png" alt="CORE box with a requirement selected">
+<figcaption><b>Figure 7.2</b> The CORE box with <i>World Languages 1</i> selected. The two buttons are under the table.</figcaption></figure>
+<h4>To mark a requirement satisfied</h4>
+<ol class="steps">
+  <li>Click the requirement's row in the CORE table.</li>
+  <li>Click <span class="ui">Mark selected satisfied...</span>. If no row is selected, the program asks you to select one.</li>
+  <li>Optionally choose the course that satisfied it in <b>Satisfied by course</b>.</li>
+  <li>Type a <b>Note</b> that explains why, for example <i>"Placement exam waiver - Registrar letter, Nov 2026"</i>. The note appears on the student's report.</li>
+  <li>Click <span class="ui">Save</span>. The row turns green (<i>Completed</i>) and shows your note. The progress bar, graduation plan and report update.</li>
+</ol>
+<div class="pair">
+<figure><img src="images/18_mark_satisfied_dialog.png" alt="Mark satisfied dialog"><figcaption><b>Figure 7.3</b> The <i>Mark satisfied</i> window.</figcaption></figure>
+<figure><img src="images/19_core_marked.png" alt="CORE requirement marked"><figcaption><b>Figure 7.4</b> <i>World Languages 1</i> is now Completed, with the note shown.</figcaption></figure>
+</div>
+<h4>To undo a mark</h4>
+<ol class="steps">
+  <li>Click the marked row.</li>
+  <li>Click <span class="ui">Clear mark</span>. Your manual mark is removed straight away, and the requirement goes back to whatever the transcript shows.</li>
+</ol>
+<div class="note tip"><p><span class="ui">Clear mark</span> removes only marks an advisor made. A requirement met by a real course on the transcript stays met.</p></div>
+
+<h3 id="programs">Programs &amp; Substitutions: the student's majors and minors</h3>
+<p>The <span class="tab">Programs &amp; Substitutions</span> tab shows which programs the student has declared and lets you change them.</p>
+<figure><img src="images/20_programs_tab.png" alt="Programs and Substitutions tab">
+<figcaption><b>Figure 7.5</b> Jordan's declared programs: the ticked <i>CS - Computer Science (Major)</i> and <i>Cyber - Cybersecurity (Major)</i>.</figcaption></figure>
+<ul>
+  <li><b>Catalog year</b> and <b>Advisor</b>: change them here if the student changes catalog or is reassigned.</li>
+  <li><b>Declared majors / minors</b>: every <b>ticked</b> line is a program the student is pursuing. Tick or untick to add or drop a major or minor.
+      Programs from other departments are marked <i>[outside department]</i>.</li>
+  <li><span class="ui">Add outside major/minor...</span> creates a new program from another department, such as a Biology minor, and ticks it.</li>
+  <li><span class="ui">Save changes</span>: <b>nothing changes until you click this.</b> The Degree Progress tab then shows a box for every ticked program.</li>
+</ul>
+<h4>Approved course substitutions</h4>
+<p>When the department approves a different course in place of a required one, record it here so the audit counts it:</p>
+<ol class="steps">
+  <li>Click <span class="ui">Add substitution...</span>.</li>
+  <li>Choose the <b>Requirement to replace</b> (only required courses still needed are listed), the <b>Course taken instead</b>, and a <b>Note</b> with the approval details.</li>
+  <li>Click <span class="ui">OK</span>. To remove a substitution, select it and click <span class="ui">Delete selected</span>.</li>
+</ol>
+<figure class="dialog"><img src="images/21_substitution_dialog.png" alt="Add substitution dialog">
+<figcaption><b>Figure 7.6</b> Recording an approved substitution.</figcaption></figure>
+
+<!-- ======================================================================= 8 -->
+<h2 id="semester">8. Semester-by-semester planning</h2>
+<h3 id="semplan">The Semester Plan tab</h3>
+<p>This tab lays the student's record out as one column per semester, oldest on the left. Scroll right to see the semesters still to come.</p>
+<figure><img src="images/22_semester_plan.png" alt="Semester Plan tab">
+<figcaption><b>Figure 8.1</b> Semester Plan: transfer credit (lilac), completed semesters (green), then the current and future semesters further right.</figcaption></figure>
+<ul>
+  <li>The banner adds up credits <b>earned</b> (and how many are transfer), <b>in progress</b>, <b>planned</b>, and still to schedule.</li>
+  <li>Card colours: <span class="swatch" style="background:#ece3f7"></span>transfer, <span class="swatch" style="background:#d9f2e0"></span>completed,
+      <span class="swatch" style="background:#fff0c9"></span>in progress, <span class="swatch" style="background:#dbe8ff"></span>planned,
+      <span class="swatch" style="background:#f4f4f4"></span>projected (the program's suggestion, dashed border), <span class="swatch" style="background:#f6d3d3"></span>no credit earned (F/W).</li>
+  <li>Untick <span class="ui">Show projected semesters</span> to see only what has really been taken or planned.</li>
+</ul>
+
+<h3 id="editor">The Schedule Editor tab</h3>
+<p>The Schedule Editor is the student's full course list. Use it to add a course you agreed on in the meeting, correct a grade, or record transfer credit by hand.</p>
+<figure><img src="images/26_schedule_editor_planned.png" alt="Schedule Editor tab">
+<figcaption><b>Figure 8.2</b> The Schedule Editor. The highlighted row is a course planned for Spring 2027.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th style="width:26%">Button</th><th>What it does</th></tr>
+<tr><td><span class="ui">Add course</span></td><td>Opens the course window (below) to add a course to this student.</td></tr>
+<tr><td><span class="ui">Edit selected</span></td><td>Changes the selected row. Double-clicking a row does the same.</td></tr>
+<tr><td><span class="ui">Delete selected</span></td><td>Removes the selected row after you confirm (the program makes sure a recent backup exists first).</td></tr>
+</table></div>
+<h4>Planning a course for next semester</h4>
+<ol class="steps">
+  <li>Click <span class="ui">Add course</span>.</li>
+  <li>In <b>Course</b>, start typing the code or title and pick it from the list. If the course does not exist yet, click <span class="ui">New course...</span>.</li>
+  <li>Set <b>Term</b> and <b>Year</b>, and set <b>Status</b> to <span class="ui">Planned</span>. Use <i>Completed</i> with a <b>Grade</b> for finished courses, or <i>In Progress</i> for the current semester.</li>
+  <li>Tick <span class="ui">Transfer credit</span> only for a course taken at another institution.</li>
+  <li>Click <span class="ui">Save</span>.</li>
+</ol>
+<div class="pair">
+<figure><img src="images/24_add_course_dialog.png" alt="Add course dialog"><figcaption><b>Figure 8.3</b> Planning CMSCI 359 for Spring 2027.</figcaption></figure>
+<figure><img src="images/25_prereq_warning.png" alt="Prerequisite warning"><figcaption><b>Figure 8.4</b> If prerequisites are missing, the program warns you and asks before saving.</figcaption></figure>
+</div>
+<p>Planned courses are <b>pinned</b> into that semester of the graduation plan, and the program plans everything else around them.</p>
+
+<!-- ======================================================================= 9 -->
+<h2 id="transfer">9. Transfer planning</h2>
+<p>The <span class="tab">Transfer Credit</span> tab lists every course the student brought from another institution. For each one, you decide what it counts as at the Mount.</p>
+<figure><img src="images/27_transfer_before.png" alt="Transfer Credit tab before evaluation">
+<figcaption><b>Figure 9.1</b> Before evaluation: four transfer courses, all <i>NOT evaluated yet</i> (amber). The program suggests an equivalent from the course titles.</figcaption></figure>
+<p>The banner totals the transfer credits and shows how many are counted as Mount courses, how many are elective credit only, how many are not evaluated yet,
+and how many meet a program or CORE requirement.</p>
+<div class="tbl"><table>
+<tr><th style="width:30%">Button</th><th>What it does</th></tr>
+<tr><td><span class="ui">Set MSMU equivalent...</span></td><td>Opens the decision window for the selected course (double-clicking a row does the same).</td></tr>
+<tr><td><span class="ui">Elective credit only</span></td><td>The credits count, but the course meets no specific requirement.</td></tr>
+<tr><td><span class="ui">Clear decision</span></td><td>Removes the decision; the course goes back to <i>not evaluated</i> (asks first).</td></tr>
+<tr><td><span class="ui">Accept confident suggestions...</span></td><td>Applies every suggestion with a title match of 90% or more, after showing you the list to confirm.</td></tr>
+</table></div>
+<h3>Deciding one course</h3>
+<ol class="steps">
+  <li>Click the transfer course, then <span class="ui">Set MSMU equivalent...</span>.</li>
+  <li>Click a line under <b>Suggestions</b> to use it, or choose the course yourself under <b>Counts as this MSMU course</b>.
+      If it should count as general credit only, choose <b>Elective credit only</b>.</li>
+  <li>Add a <b>Note</b> if useful, for example <i>"per registrar articulation 2026"</i>, then click <span class="ui">Save</span>.</li>
+</ol>
+<div class="pair">
+<figure><img src="images/28_equivalency_dialog.png" alt="Equivalency dialog"><figcaption><b>Figure 9.2</b> CSC 151 matches CMSCI 120 exactly (100% title match).</figcaption></figure>
+<figure><img src="images/29_accept_confident.png" alt="Accept confident suggestions"><figcaption><b>Figure 9.3</b> <i>Accept confident suggestions</i> lists the 90%+ matches before it applies them.</figcaption></figure>
+</div>
+<div class="note important"><b class="label">Suggestions are only suggestions</b>
+<p>They are based on course <b>titles</b>, and you always decide. In Figure 9.1 the program suggests <i>MUSC 310 Composition</i> for
+<i>ENG 101 English Composition I</i>, which is only a 49% match and clearly wrong. That course was set to <span class="ui">Elective credit only</span> instead.</p></div>
+<figure><img src="images/30_transfer_after.png" alt="Transfer Credit tab after evaluation">
+<figcaption><b>Figure 9.4</b> After evaluation. Two courses now count as Mount courses and meet requirements in <b>both</b> majors, one is elective credit, and one still needs a decision.</figcaption></figure>
+<p>The decision shows at once on <span class="tab">Degree Progress</span>. CMSCI 120 now reads <i>Completed (via CSC 151 transfer)</i> and MATH 228 reads <i>Completed (via MAT 210 transfer)</i>.</p>
+<figure><img src="images/31_degree_after_transfer.png" alt="Degree Progress after transfer evaluation">
+<figcaption><b>Figure 9.5</b> Degree Progress after the transfer decisions.</figcaption></figure>
+<div class="note tip"><b class="label">Decide once</b>
+<p>A decision is saved for the <b>transfer course</b>, not for one student. Every student who has the same transfer course benefits. To review or change
+past decisions, use the <a href="#ref-transfer">Transfer Equivalencies</a> tab.</p></div>
+
+<!-- ======================================================================= 10 -->
+<h2 id="graduation">10. Graduation and What-If</h2>
+<h3>The projected graduation</h3>
+<p>The <span class="tab">Graduation &amp; What-If</span> tab builds a semester-by-semester plan for everything still needed, and gives the projected graduation term.</p>
+<figure><img src="images/32_graduation.png" alt="Graduation tab">
+<figcaption><b>Figure 10.1</b> Projected graduation: Fall 2029, six more terms. <i>[pinned: CMSCI 359]</i> marks a course the advisor planned.</figcaption></figure>
+<ul>
+  <li>The plan follows <b>prerequisites</b>, <b>when courses are offered</b>, and the imported class schedule.</li>
+  <li><b>Max credits per term</b> (6&ndash;21, normally 15) sets how heavy each semester may be. Change it to see the effect of a lighter or heavier load.</li>
+  <li>The notes box under the table explains the plan. <i>BLOCKED</i> lines are courses that cannot be scheduled (and why), followed by any warnings and assumptions.</li>
+  <li>The plan covers major, minor and CORE requirements. It does not count free electives or the 120-credit total.</li>
+</ul>
+<h3>Trying a What-If</h3>
+<p>The <b>What-If scenario</b> panel answers questions such as "What if Jordan adds a Mathematics minor?" or "What if this course is dropped?".
+<b>Nothing in this panel is ever saved.</b></p>
+<ol class="steps">
+  <li>Under <b>Programs to include in this scenario</b>, tick a program to add or untick one to drop.</li>
+  <li>Optionally, in <b>What if already completed</b>, pick a course and click <span class="ui">Add</span> to pretend it is done. <span class="ui">Remove selected</span> takes it off the list.</li>
+  <li>Optionally, in <b>What if dropped / never taken</b>, pick one of the student's courses and click <span class="ui">Drop</span>.</li>
+  <li>Click <span class="ui">Run What-If</span>. The banner compares the two dates, for example <i>"Current plan: Fall 2029 &rarr; What-If: Spring 2030 (1 term(s) later)"</i>, and the table shows the new plan.</li>
+  <li>Click <span class="ui">Reset</span> to start again.</li>
+</ol>
+<figure><img src="images/33_what_if.png" alt="What-If result">
+<figcaption><b>Figure 10.2</b> Adding a Mathematics minor would move graduation one term later.</figcaption></figure>
+<p>If the student decides to go ahead, make the real change on <a href="#programs">Programs &amp; Substitutions</a> and click <span class="ui">Save changes</span>.</p>
+
+<!-- ======================================================================= 11 -->
+<h2 id="report">11. The advising report: e-mailing it to the student</h2>
+<p>At the end of the meeting, create the PDF the student takes away: their progress, a registration checklist with real class times, and your notes.</p>
+<h3>Creating the PDF</h3>
+<ol class="steps">
+  <li>With the student selected, click <span class="ui">Print advising report...</span> (blue, top right).</li>
+  <li>Under <b>Include in the report</b>, untick any part you do not want.</li>
+  <li>Choose the <b>Registration semester</b>. The courses the plan suggests for it are listed below.</li>
+  <li>Untick any course the student should <b>not</b> register for.</li>
+  <li>Type your <b>Advisor notes for the student</b>: what you agreed, deadlines, who to contact.</li>
+  <li>Click <span class="ui">Save PDF...</span>, choose a folder (for example <code>Documents\Advising\Spring 2027</code>) and save.
+      The suggested file name is <code>Advising_Last_First_date.pdf</code>. The PDF opens so you can check it.</li>
+</ol>
+<figure class="dialog"><img src="images/34_report_dialog.png" alt="Report dialog">
+<figcaption><b>Figure 11.1</b> The report window: what to include, the registration semester and courses, and your notes.</figcaption></figure>
+<h3>What the student receives</h3>
+<div class="pair">
+<figure class="page"><img src="images/35_report_page1.png" alt="Report page 1"><figcaption><b>Figure 11.2</b> Page 1: where the student stands, the progress bars, the projected graduation and a credits-by-semester chart.</figcaption></figure>
+<figure class="page"><img src="images/35_report_page2.png" alt="Report page 2"><figcaption><b>Figure 11.3</b> Page 2: the registration checklist with each section's days, time, room, instructor and open seats, and then your notes.</figcaption></figure>
+</div>
+<p>The following pages hold the full degree-requirement tables (still needed first), the transfer credit evaluation and a semester-by-semester record.
+A sample report is in the <code>samples</code> folder: <code>Sample_Advising_Report.pdf</code>.</p>
+
+<h3 id="email">E-mailing the report to the student</h3>
+<p>The Degree Tracker does not send e-mail itself. This keeps student records off the internet until you choose to send them. Attach the saved PDF to a message from your usual university e-mail:</p>
+<ol class="steps">
+  <li>Open your university e-mail (Outlook or webmail) and start a new message.</li>
+  <li>In <b>To</b>, type the student's e-mail. It is shown under their name at the top of the dashboard and in the report's student box.</li>
+  <li>Use a clear subject, for example <i>"Your advising summary - Spring 2027 registration"</i>.</li>
+  <li>Attach the PDF. Click <span class="ui">Attach</span> / the paper-clip, go to the folder you saved in, and choose the file. You can also drag the file from File Explorer into the message.</li>
+  <li>Add a short message, for example the registration date and when to book the next meeting, and click <span class="ui">Send</span>.</li>
+</ol>
+<div class="note important"><b class="label">Privacy</b>
+<p>The report contains grades and academic records (protected by FERPA). Send it only to the student's <b>university</b> e-mail address,
+and check the <b>To</b> line before you send. Keep saved reports in a private folder.</p></div>
+
+<!-- ======================================================================= 12 -->
+<h2 id="reference">12. The reference tabs</h2>
+<p>These tabs hold the information the program uses for <b>every</b> student: transfer decisions, the CORE, program requirements and prerequisites.
+A change here updates every affected student's audit, plan and report the next time you open them.</p>
+
+<h3 id="ref-transfer">Transfer Equivalencies</h3>
+<p>A list of every transfer-course decision made so far: what each course counts as, your note, how many students have it, and when you decided.</p>
+<figure><img src="images/40_transfer_equivalencies.png" alt="Transfer Equivalencies tab">
+<figcaption><b>Figure 12.1</b> The Transfer Equivalencies tab.</figcaption></figure>
+<ul>
+  <li><span class="ui">Edit selected...</span> changes a decision (the same window as in <a href="#transfer">chapter 9</a>).</li>
+  <li><span class="ui">Delete selected</span> removes a decision after you confirm. That course becomes <i>not evaluated</i> for every student who has it. Student records themselves are never deleted.</li>
+  <li>New decisions are made on a student's <span class="tab">Transfer Credit</span> tab.</li>
+</ul>
+
+<h3 id="ref-core">CORE Curriculum</h3>
+<p>The university CORE requirements for the chosen <b>Catalog year</b>: when to take each, when it is offered, credits, and which courses satisfy it.</p>
+<figure><img src="images/41_core_curriculum.png" alt="CORE Curriculum tab">
+<figcaption><b>Figure 12.2</b> The CORE Curriculum tab for the current catalog year.</figcaption></figure>
+<ul>
+  <li><span class="ui">Add requirement</span>, <span class="ui">Edit selected</span> (or double-click) and <span class="ui">Delete selected</span> (backup first) maintain the list.</li>
+  <li>In <b>Courses that satisfy it</b>, put one course per line. Any <b>one</b> of them satisfies the requirement.</li>
+  <li>A lowercase <b>x</b> is a wildcard: <code>xxMO 300</code> matches ENMO 300, MUMO 300, ARMO 300 and so on, and <code>GNSCI xxx</code> matches any GNSCI course.</li>
+  <li>Tick <i>"Advisor marks it satisfied manually"</i> for requirements that no course can match automatically, such as some language requirements.
+      You then use <span class="ui">Mark selected satisfied...</span> on each student (<a href="#core-mark">chapter 7</a>).</li>
+</ul>
+<figure class="dialog"><img src="images/42_core_edit_dialog.png" alt="Edit CORE requirement">
+<figcaption><b>Figure 12.3</b> Editing a CORE requirement.</figcaption></figure>
+
+<h3 id="ref-programs">Majors &amp; Minors</h3>
+<p>Every major, double major and minor: the built-in Math/CS programs plus any program from another department that you add.</p>
+<figure><img src="images/43_majors_minors.png" alt="Majors and Minors tab">
+<figcaption><b>Figure 12.4</b> The Majors &amp; Minors tab. The Music Minor was added from a CSV file. The lower table lists courses that count toward several programs.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th style="width:32%">Control</th><th>What it does</th></tr>
+<tr><td><b>Catalog year</b></td><td>Which year's requirements you are looking at and editing.</td></tr>
+<tr><td><span class="ui">New catalog year...</span></td><td>Creates a new year (e.g. 2027-2028) as a copy of the selected one, which you then edit. Older years are not changed.</td></tr>
+<tr><td><span class="ui">Mark as current</span></td><td>Makes the selected year the default for new students.</td></tr>
+<tr><td><span class="ui">New major / minor...</span></td><td>Creates a program from any department.</td></tr>
+<tr><td><span class="ui">Edit requirements...</span></td><td>Opens the selected program (also by double-click): its required and elective courses and how many electives to choose.</td></tr>
+<tr><td><span class="ui">Import programs from CSV...</span></td><td>Same as the <i>Outside majors / minors</i> CSV import.</td></tr>
+<tr><td><span class="ui">Delete selected</span></td><td>Deletes a program after you confirm (refused while any student has it).</td></tr>
+</table></div>
+<figure class="dialog"><img src="images/44_program_dialog.png" alt="Edit program dialog">
+<figcaption><b>Figure 12.5</b> Editing the Music Minor. Pick a course, choose <i>Core</i> (required) or <i>Elective</i>, and click <span class="ui">Add</span>.
+<i>"Use these requirements for every catalog year"</i> applies the list to all years.</figcaption></figure>
+
+<h3 id="ref-prereq">Prerequisites</h3>
+<p>Which courses must be completed before another. The graduation plan uses this to put courses in the right order, and the Schedule Editor uses it to warn you.</p>
+<figure><img src="images/45_prerequisites.png" alt="Prerequisites tab">
+<figcaption><b>Figure 12.6</b> The Prerequisites tab, filtered to <code>CMSCI</code>.</figcaption></figure>
+<ol class="steps">
+  <li>Type in the filter box to find a course.</li>
+  <li>To add a rule: choose the <b>Course</b>, the course it <b>requires</b>, and a <b>group</b> number. Then click <span class="ui">Add prerequisite</span>.</li>
+  <li>To remove a rule: select it and click <span class="ui">Remove selected</span>.</li>
+</ol>
+<div class="note tip"><b class="label">Groups mean "or" and "and"</b>
+<p>Prerequisites with the <b>same</b> group number are alternatives (<b>any one</b> is enough). <b>Different</b> group numbers must <b>all</b> be met.
+For example, if a course requires A in group 1, and B and C both in group 2, the student needs A <i>and</i> either B or C.</p></div>
+
+<!-- ======================================================================= 13 -->
+<h2 id="safety">13. Safety and backups</h2>
+<h3>What the program does for you</h3>
+<ul>
+  <li><b>Automatic backups</b>: a complete copy of all data is saved before every import, before deleting a student, a CORE requirement, a program or a
+      semester schedule, and before any restore. One is also saved when the program starts and closes, and before a course record is deleted, unless a backup was
+      made only minutes earlier. The last 30 automatic backups are kept. Manual backups are never deleted automatically.</li>
+  <li><b>Tamper-proof</b>: every backup carries a checksum. A damaged or altered backup is refused instead of being restored.</li>
+  <li><b>All-or-nothing changes</b>: imports and restores either finish completely or change nothing.</li>
+  <li><b>Questions before anything risky</b>: deleting always asks. Imports show you every row first. A transcript whose printed name differs from the student is flagged.
+      A course or program that is still in use cannot be deleted.</li>
+  <li><b>Private by design</b>: everything stays on this computer. There is no cloud and no internet connection.</li>
+</ul>
+
+<h3>The Backup tab</h3>
+<figure><img src="images/46_backup.png" alt="Backup tab">
+<figcaption><b>Figure 13.1</b> The Backup tab. The banner shows how many students and records the database holds and where the backups are kept.
+Each backup records when it was made, why, and how many students it contains.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th style="width:30%">Button</th><th>When to use it</th></tr>
+<tr><td><span class="ui">Back up now</span></td><td>Before a big change, or at the end of an advising week.</td></tr>
+<tr><td><span class="ui">Verify selected</span></td><td>Checks that a backup is complete and undamaged (Figure 13.2).</td></tr>
+<tr><td><span class="ui">Restore selected backup...</span></td><td>Puts all data back to how it was when that backup was made (see below).</td></tr>
+<tr><td><span class="ui">Open backup folder</span></td><td>Opens the folder in File Explorer, for example to copy backups to a USB drive.</td></tr>
+</table></div>
+
+<h3 id="restore">Restoring a backup (undoing a mistake)</h3>
+<ol class="steps">
+  <li>Open the <span class="tab">Backup</span> tab and find the backup from <b>just before</b> the mistake. The <b>Reason</b> column helps, for example <i>"before deleting student 5"</i>.</li>
+  <li>Click it, then <span class="ui">Verify selected</span> to be sure it is sound.</li>
+  <li>Click <span class="ui">Restore selected backup...</span> and confirm.</li>
+</ol>
+<div class="pair">
+<figure><img src="images/47_verify_ok.png" alt="Verify result"><figcaption><b>Figure 13.2</b> A verified backup.</figcaption></figure>
+<figure><img src="images/48_restore_confirm.png" alt="Restore confirmation"><figcaption><b>Figure 13.3</b> The restore confirmation.</figcaption></figure>
+</div>
+<div class="note important"><b class="label">A restore replaces everything</b>
+<p>A restore replaces <b>all</b> current data, for every student, with the backup's contents. The program first saves a safety backup of the current data,
+so even a restore can be undone by restoring that one.</p></div>
+
+<h3>Where your data lives</h3>
+<ul>
+  <li><b>Backups</b>: <code>C:\Users\<i>your name</i>\DegreeTracker\backups</code> (on a Mac, <code>~/DegreeTracker/backups</code>). The exact folder is shown in the Backup tab's banner.</li>
+  <li><b>The database</b>: the <code>data\mysql</code> folder next to the program. <b>Never delete or move this folder.</b> It holds every record.</li>
+  <li><b>A second copy elsewhere (recommended)</b>: to keep a copy of every backup on OneDrive or a USB drive automatically, create a text file named
+      <code>degree_tracker.env</code> next to the program containing one line, for example <code>BACKUP_MIRROR_DIR=D:\DegreeTracker backups</code>.
+      Restart the program. The banner then shows the mirror folder.</li>
+</ul>
+
+<h3>Ending a session safely</h3>
+<ol class="steps">
+  <li>Use <span class="ui">Session &rarr; Log out</span> if a colleague will use the computer next, or <span class="ui">Session &rarr; Quit</span> to close the program. An automatic backup is taken as it closes.</li>
+  <li>Lock your computer (<span class="kbd">Windows</span> + <span class="kbd">L</span>) whenever you step away. There is no password inside the program, so your Windows sign-in protects the records.</li>
+</ol>
+
+<!-- ======================================================================= Appendices -->
+<h2 id="appendix">Appendices</h2>
+
+<h3 id="checklist">A. One-page advising session checklist</h3>
+<p><b>Once per registration period</b></p>
+<ul class="checklist">
+  <li>Import the registering semester's class schedule: <span class="tab">CSV Import</span> &rarr; <i>Semester course offerings</i>.</li>
+  <li>Check it in <span class="tab">Semester Offerings</span>, and read the <i>Differences</i> notes.</li>
+  <li>Add new students: <span class="ui">Add student</span>, or a <i>Student roster</i> CSV.</li>
+</ul>
+<p><b>For each student</b></p>
+<ul class="checklist">
+  <li>Find the student (search by name, e-mail or program). If they are not on the list, add them first.</li>
+  <li>Import the latest transcript (<i>Transcripts / schedules</i> CSV or <span class="tab">J1 PDF to CSV</span>).</li>
+  <li><span class="tab">Degree Progress</span>: review each program and the CORE. Mark waivers with <span class="ui">Mark selected satisfied...</span>.</li>
+  <li><span class="tab">Programs &amp; Substitutions</span>: check the declared majors/minors and record approved substitutions.</li>
+  <li><span class="tab">Semester Plan</span> / <span class="tab">Schedule Editor</span>: add the courses agreed for next semester as <i>Planned</i>.</li>
+  <li><span class="tab">Transfer Credit</span>: evaluate every amber (<i>not evaluated</i>) course.</li>
+  <li><span class="tab">Graduation &amp; What-If</span>: confirm the projected graduation and try any what-ifs the student asks about.</li>
+  <li><span class="ui">Print advising report...</span> &rarr; registration semester, notes &rarr; <span class="ui">Save PDF...</span></li>
+  <li>E-mail the PDF to the student's university address.</li>
+</ul>
+<p><b>End of day</b></p>
+<ul class="checklist">
+  <li><span class="tab">Backup</span> &rarr; <span class="ui">Back up now</span> (optional, but a good habit), then <span class="ui">Session &rarr; Quit</span>.</li>
+</ul>
+
+<h3 id="csv-formats">B. CSV file formats</h3>
+<p>The first row of each file must contain these column names. Column order does not matter, and capital letters in the names do not matter.
+<span class="ui">Save CSV template...</span> creates each layout for you.</p>
+<h4>Semester course offerings</h4>
+<div class="tbl"><table>
+<tr><th style="width:24%">Column</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>code</code></td><td>CMSCI-120-A</td><td>Department-number-section. Add <code>-L</code> for a lab, <code>-R</code> for a recitation.</td></tr>
+<tr><td><code>subterm</code>, <code>title</code>, <code>credits</code>, <code>type</code></td><td>Full Semester, Introduction to Computer Science I, 3, Classroom (IP)</td><td></td></tr>
+<tr><td><code>capacity</code>, <code>enrollment</code></td><td>25, 10</td><td>Used for "seats open" on the report.</td></tr>
+<tr><td><code>location</code>, <code>room</code>, <code>professor</code></td><td>EMMIT, ACNTR 302, "Doe, Jane"</td><td></td></tr>
+<tr><td><code>days</code>, <code>start</code>, <code>finish</code></td><td>M W F, 11:00 AM, 11:50 AM</td><td>Days: M T W R(Thu) F. Leave blank for online.</td></tr>
+<tr><td><code>start_date</code>, <code>end_date</code></td><td>Jan 20 2027, May 7 2027</td><td>Used to detect the semester.</td></tr>
+</table></div>
+<h4>Transcripts / schedules</h4>
+<div class="tbl"><table>
+<tr><th style="width:24%">Column</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>student_email</code></td><td>jordan.rivers@example.edu</td><td><b>Required.</b> Must belong to a student on the Advisees list.</td></tr>
+<tr><td><code>course_code</code></td><td>CMSCI 254</td><td><b>Required.</b></td></tr>
+<tr><td><code>term</code>, <code>year</code></td><td>Fall, 2026</td><td><b>Required.</b> Fall / Spring / Summer.</td></tr>
+<tr><td><code>status</code></td><td>Completed</td><td><b>Required.</b> Completed / In Progress / Planned.</td></tr>
+<tr><td><code>grade</code></td><td>B+</td><td>Required when Completed.</td></tr>
+<tr><td><code>transfer</code></td><td>yes</td><td>"yes" for transfer credit, otherwise blank.</td></tr>
+<tr><td><code>title</code>, <code>credits</code></td><td>Data Structures and Algorithms, 3</td><td>As printed on the transcript. Used for new courses and transfer suggestions.</td></tr>
+</table></div>
+<h4>Student roster</h4>
+<div class="tbl"><table>
+<tr><th style="width:24%">Column</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>first_name</code>, <code>last_name</code>, <code>email</code></td><td>Maya, Chen, maya.chen@example.edu</td><td>A student already on the list is rejected (not duplicated).</td></tr>
+<tr><td><code>catalog_year</code></td><td>2026-2027</td><td>Must already exist (Majors &amp; Minors tab).</td></tr>
+<tr><td><code>programs</code></td><td>Data;Math-M</td><td>Program codes, separated by <code>;</code>.</td></tr>
+<tr><td><code>advisor_email</code></td><td>advisor@example.edu</td><td>Optional. Must be an existing advisor account.</td></tr>
+</table></div>
+<h4>Outside majors / minors (programs)</h4>
+<p>One row per course in the program:</p>
+<div class="tbl"><table>
+<tr><th style="width:24%">Column</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>program_code</code>, <code>program_name</code>, <code>type</code></td><td>MUSC-M, Music Minor, Minor</td><td>Type is Major or Minor. Built-in Math/CS programs cannot be overwritten.</td></tr>
+<tr><td><code>credits_required</code>, <code>department</code></td><td>18, Fine Arts</td><td></td></tr>
+<tr><td><code>course_code</code>, <code>requirement_type</code></td><td>MUSC 101, Core</td><td>Core (required) or Elective.</td></tr>
+<tr><td><code>electives_needed</code></td><td>1</td><td>How many of the electives a student must take.</td></tr>
+<tr><td><code>catalog_year</code></td><td>(blank)</td><td>Blank applies to every catalog year.</td></tr>
+<tr><td><code>course_title</code>, <code>course_credits</code></td><td>Music Theory I, 3</td><td>Used to create courses that are not in the catalog yet.</td></tr>
+</table></div>
+
+<h3 id="troubleshooting">C. Troubleshooting</h3>
+<div class="tbl"><table>
+<tr><th style="width:36%">What you see</th><th>What to do</th></tr>
+<tr><td>"Cannot reach MySQL" or "Could not start the database"</td><td>Docker Desktop is not running. Start it, wait for the whale icon, and run <code>Start-DegreeTracker.bat</code> again.</td></tr>
+<tr><td>"No advisor found with that e-mail"</td><td>Check the spelling, or click <span class="ui">Create advisor account...</span>.</td></tr>
+<tr><td>A student is missing from the list</td><td>Switch the drop-down to <span class="ui">All students</span> and clear the search box. The student may belong to another advisor.</td></tr>
+<tr><td>"Unknown student" when importing a transcript</td><td>Add the student first (or fix the e-mail in the file), then validate again.</td></tr>
+<tr><td>"Course ... is not in the catalog"</td><td>Tick <span class="ui">Add courses missing from the catalog</span>, or add the course on the <span class="tab">Courses</span> tab.</td></tr>
+<tr><td>"Completed courses need a grade"</td><td>Fill in the grade column for that row.</td></tr>
+<tr><td>Report says the schedule is not loaded</td><td>Import that semester's schedule (<a href="#import-schedule">chapter 5</a>), then create the report again.</td></tr>
+<tr><td>A PDF transcript gives no rows</td><td>It is probably a scanned image. Ask J1 for the text version, or use a CSV.</td></tr>
+<tr><td>A change made the wrong thing happen</td><td><span class="tab">Backup</span> tab &rarr; restore the backup from just before it (<a href="#restore">chapter 13</a>).</td></tr>
+</table></div>
+
+<h3 id="colours">D. Colour key</h3>
+<div class="tbl"><table>
+<tr><th style="width:30%">Colour</th><th>Meaning</th></tr>
+<tr><td><span class="swatch" style="background:#d9f2e0"></span>Green</td><td>Completed / evaluated</td></tr>
+<tr><td><span class="swatch" style="background:#fff0c9"></span>Amber</td><td>In progress, or transfer course not evaluated yet</td></tr>
+<tr><td><span class="swatch" style="background:#dbe8ff"></span>Blue</td><td>Planned by the advisor</td></tr>
+<tr><td><span class="swatch" style="background:#ece3f7"></span>Lilac</td><td>Transfer credit</td></tr>
+<tr><td><span class="swatch" style="background:#f4f4f4"></span>Grey, dashed</td><td>Projected: suggested by the program, not yet planned</td></tr>
+<tr><td><span class="swatch" style="background:#f6d3d3"></span>Red</td><td>Completed with no credit earned (F / W)</td></tr>
+<tr><td><span class="swatch" style="background:#ffffff"></span>White</td><td>Still needed</td></tr>
+</table></div>
+
+<footer>
+<p>Undergraduate Degree Tracker 1.0 &middot; User Guide. All names, grades and schedules in this guide are fictional examples.
+The program is a planning aid. Confirm requirements and course offerings with the Registrar.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+first_name,last_name,email,catalog_year,programs,advisor_email
+Maya,Chen,maya.chen@example.edu,2026-2027,Data;Math-M,advisor@example.edu
+Leo,Park,leo.park@example.edu,2025-2026,Cyber,advisor@example.edu
+Ben,Byte,ben@example.edu,2024-2025,Cyber;CS,advisor@example.edu

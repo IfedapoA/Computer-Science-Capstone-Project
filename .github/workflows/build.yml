@@ -83,6 +83,9 @@ jobs:
           if [ "$RUNNER_OS" = "macOS" ]; then cp -R dist/DegreeTracker.app release/DegreeTracker/; else cp dist/DegreeTracker* release/DegreeTracker/; fi
           cp docker-compose.yml release/DegreeTracker/
           cp docs/MENTOR_QUICKSTART.md release/DegreeTracker/README.md
+          cp docs/user_guide/DegreeTracker_User_Guide.pdf docs/user_guide/DegreeTracker_User_Guide.html release/DegreeTracker/
+          mkdir -p release/DegreeTracker/samples
+          cp docs/user_guide/samples/* release/DegreeTracker/samples/
           if [ "$RUNNER_OS" = "Windows" ]; then
             cp packaging/*.bat release/DegreeTracker/
           else

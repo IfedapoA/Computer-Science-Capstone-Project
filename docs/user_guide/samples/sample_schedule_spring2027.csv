@@ -1,0 +1,70 @@
+code,subterm,title,credits,type,capacity,enrollment,location,room,professor,days,start,finish,start_date,end_date
+AMER-202-A,Full Semester,America in the World,3,Classroom (IP),25,8,EMMIT,ACNTR 300,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CMSCI-119-A,Full Semester,Intro to Artificial Intelligence,3,Classroom (IP),25,9,EMMIT,ACNTR 301,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+CMSCI-120-A,Full Semester,Introduction to Computer Science I,3,Classroom (IP),25,10,EMMIT,ACNTR 302,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+CMSCI-120-B,Full Semester,Introduction to Computer Science I,3,Classroom (IP),25,11,EMMIT,ACNTR 303,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+CMSCI-120-A-L,Full Semester,Introduction to Computer Science I Lab,0,Classroom (IP),20,9,EMMIT,ACNTR 112,"Brooks, Elijah",R,2:00 PM,3:50 PM,Jan 20 2027,May 7 2027
+CMSCI-125-A,Full Semester,Introduction to Computer Science II,3,Classroom (IP),25,12,EMMIT,ACNTR 304,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+CMSCI-125-B,Full Semester,Introduction to Computer Science II,3,Classroom (IP),25,13,EMMIT,ACNTR 305,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+CMSCI-256-A,Full Semester,Principles of Software Development,3,Classroom (IP),25,14,EMMIT,ACNTR 306,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CMSCI-305-A,Full Semester,Mobile App Development,3,Classroom (IP),25,15,EMMIT,ACNTR 307,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+CMSCI-356-A,Full Semester,Operating Systems,3,Classroom (IP),25,16,EMMIT,ACNTR 308,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+CMSCI-359-A,Full Semester,Database Management Systems,3,Classroom (IP),25,17,EMMIT,ACNTR 309,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+CMSCI-368-A,Full Semester,Computer Security II,3,Classroom (IP),25,18,EMMIT,ACNTR 310,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+CMSCI-369-A,Full Semester,Database Implementation,3,Classroom (IP),25,19,EMMIT,ACNTR 311,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+CMSCI-394-A,Full Semester,Computer Graphics,3,Classroom (IP),25,20,EMMIT,ACNTR 312,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CMSCI-398-A,Full Semester,Independent Study,3,Classroom (IP),25,21,EMMIT,ACNTR 313,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+CMSCI-449-A,Full Semester,AI Theory & Implementation,3,Classroom (IP),25,22,EMMIT,ACNTR 314,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+CMSCI-453-A,Full Semester,Algorithms,3,Classroom (IP),25,8,EMMIT,ACNTR 315,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+CMSCI-475-A,Full Semester,Computer Science Capstone II,3,Classroom (IP),25,9,EMMIT,ACNTR 316,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+CMSCI-492-A,Full Semester,Practicum,3,Classroom (IP),25,10,EMMIT,ACNTR 317,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+CMSCI-493-A,Full Semester,Practicum,3,Classroom (IP),25,11,EMMIT,ACNTR 318,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CMSCI-499-A,Full Semester,Special Topics in Computer Science,3,Classroom (IP),25,12,EMMIT,ACNTR 319,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+CYBER-100-A,Full Semester,Foundations of Cybersecurity,3,Classroom (IP),25,13,EMMIT,ACNTR 320,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+CYBER-260-A,Full Semester,Networking Administration,3,Classroom (IP),25,14,EMMIT,ACNTR 321,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+CYBER-283-A,Full Semester,Critical Infrastructure Security,3,Classroom (IP),25,15,EMMIT,ACNTR 322,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+CYBER-310-A,Full Semester,Systems Operations Management,3,Classroom (IP),25,16,EMMIT,ACNTR 323,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+CYBER-354-A,Full Semester,Cloud Security,3,Classroom (IP),25,17,EMMIT,ACNTR 324,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CYBER-357-A,Full Semester,Network Security,3,Classroom (IP),25,18,EMMIT,ACNTR 325,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+CYBER-365-A,Full Semester,Penetration Testing and Ethical Hacking,3,Classroom (IP),25,19,EMMIT,ACNTR 326,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+CYBER-398-A,Full Semester,Independent Study,3,Classroom (IP),25,20,EMMIT,ACNTR 327,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+CYBER-400-A,Full Semester,Cybersecurity Capstone,3,Classroom (IP),25,21,EMMIT,ACNTR 328,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+CYBER-492-A,Full Semester,Practicum,3,Classroom (IP),25,22,EMMIT,ACNTR 329,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+CYBER-493-A,Full Semester,Practicum,3,Classroom (IP),25,8,EMMIT,ACNTR 300,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+CYBER-499-A,Full Semester,Special topics in Cybersecurity,3,Classroom (IP),25,9,EMMIT,ACNTR 301,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+DATA-200-A,Full Semester,Introduction to Data Science,3,Classroom (IP),25,10,EMMIT,ACNTR 302,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+DATA-201-A,Full Semester,Special Topics in Data Science,3,Classroom (IP),25,11,EMMIT,ACNTR 303,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+DATA-210-A,Full Semester,Exploratory Data Analysis,3,Classroom (IP),25,12,EMMIT,ACNTR 304,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+DATA-320-A,Full Semester,Distributed Data Systems,3,Classroom (IP),25,13,EMMIT,ACNTR 305,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+DATA-340-A,Full Semester,Advanced Data Visualization,3,Classroom (IP),25,14,EMMIT,ACNTR 306,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+DATA-410-A,Full Semester,Advanced Machine Learning,3,Classroom (IP),25,15,EMMIT,ACNTR 307,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+DATA-420-A,Full Semester,High Performance Computing,3,Classroom (IP),25,16,EMMIT,ACNTR 308,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+DATA-430-A,Full Semester,Network Science,3,Classroom (IP),25,17,EMMIT,ACNTR 309,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+DATA-475-A,Full Semester,Data Science Capstone,3,Classroom (IP),25,18,EMMIT,ACNTR 310,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+DATA-492-A,Full Semester,Data Science Practicum,3,Classroom (IP),25,19,EMMIT,ACNTR 311,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+DATA-493-A,Full Semester,Data Science Practicum,3,Classroom (IP),25,20,EMMIT,ACNTR 312,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+MATH-105-A,Full Semester,Elementary Statistics,3,Classroom (IP),25,21,EMMIT,ACNTR 313,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+MATH-109-A,Full Semester,Concepts of Mathematics for Teachers II,3,Classroom (IP),25,22,EMMIT,ACNTR 314,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+MATH-211-A,Full Semester,Mathematical Thinking,3,Classroom (IP),25,8,EMMIT,ACNTR 315,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+MATH-228-A,Full Semester,Discrete Mathematics,3,Classroom (IP),25,9,EMMIT,ACNTR 316,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+MATH-247-A,Full Semester,Calculus I,4,Classroom (IP),25,10,EMMIT,ACNTR 317,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+MATH-247-B,Full Semester,Calculus I,4,Classroom (IP),25,11,EMMIT,ACNTR 318,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+MATH-248-A,Full Semester,Calculus II,4,Classroom (IP),25,12,EMMIT,ACNTR 319,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+MATH-364-A,Full Semester,Linear Algebra,3,Classroom (IP),25,13,EMMIT,ACNTR 320,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+MATH-377-A,Full Semester,Foundations of Geometry,3,Classroom (IP),25,14,EMMIT,ACNTR 321,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+MATH-384-A,Full Semester,Differential Equations,3,Classroom (IP),25,15,EMMIT,ACNTR 322,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+MATH-387-A,Full Semester,Probability,3,Classroom (IP),25,16,EMMIT,ACNTR 323,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+MATH-398-A,Full Semester,Independent Study,3,Classroom (IP),25,17,EMMIT,ACNTR 324,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+MATH-447-A,Full Semester,Introduction to Real Analysis,3,Classroom (IP),25,18,EMMIT,ACNTR 325,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+MATH-468-A,Full Semester,Algebraic Structures,3,Classroom (IP),25,19,EMMIT,ACNTR 326,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+MATH-492-A,Full Semester,Practicum,3,Classroom (IP),25,20,EMMIT,ACNTR 327,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+MATH-493-A,Full Semester,Practicum,3,Classroom (IP),25,21,EMMIT,ACNTR 328,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+MATH-495-A,Full Semester,Seminar I,1,Classroom (IP),25,22,EMMIT,ACNTR 329,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+MATH-496-A,Full Semester,Seminar II,1,Classroom (IP),25,8,EMMIT,ACNTR 300,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+MATH-497-A,Full Semester,Undergraduate Research in Mathematics,3,Classroom (IP),25,9,EMMIT,ACNTR 301,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027
+MATH-499-A,Full Semester,Special Topics in Mathematics,3,Classroom (IP),25,10,EMMIT,ACNTR 302,"Haddad, Sara",M W F,11:00 AM,11:50 AM,Jan 20 2027,May 7 2027
+PHIL-103-A,Full Semester,Foundations of Philosophy,3,Classroom (IP),25,11,EMMIT,ACNTR 303,"Okafor, Daniel",T R,12:30 PM,1:45 PM,Jan 20 2027,May 7 2027
+PHIL-300-A,Full Semester,Ethics and the Human Good (Philosophy),3,Classroom (IP),25,12,EMMIT,ACNTR 304,"Lindqvist, Mara",M W,2:00 PM,3:15 PM,Jan 20 2027,May 7 2027
+THEOL-220-A,Full Semester,Foundations of Theology,3,Classroom (IP),25,13,EMMIT,ACNTR 305,"Reyes, Tomas",T R,3:30 PM,4:45 PM,Jan 20 2027,May 7 2027
+THEOL-300-A,Full Semester,Ethics and the Human Good (Theology),3,Classroom (IP),25,14,EMMIT,ACNTR 306,"Brooks, Elijah",M W F,9:00 AM,9:50 AM,Jan 20 2027,May 7 2027
+WCIV-102-A,Full Semester,Origins of the West,3,Classroom (IP),25,15,EMMIT,ACNTR 307,"Singh, Anita",T R,9:30 AM,10:45 AM,Jan 20 2027,May 7 2027

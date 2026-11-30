@@ -1,0 +1,6 @@
+program_code,program_name,type,credits_required,department,course_code,requirement_type,electives_needed,catalog_year,course_title,course_credits
+MUSC-M,Music Minor,Minor,18,Fine Arts,MUSC 101,Core,1,,Music Theory I,3
+MUSC-M,Music Minor,Minor,18,Fine Arts,MUSC 102,Core,1,,Music Theory II,3
+MUSC-M,Music Minor,Minor,18,Fine Arts,MUSC 210,Core,1,,Music History,3
+MUSC-M,Music Minor,Minor,18,Fine Arts,MUSC 305,Elective,1,,Jazz Ensemble,3
+MUSC-M,Music Minor,Minor,18,Fine Arts,MUSC 310,Elective,1,,Composition,3

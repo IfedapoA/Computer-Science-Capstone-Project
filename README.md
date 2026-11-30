@@ -48,6 +48,7 @@ PyInstaller cannot cross-compile, so [.github/workflows/build.yml](.github/workf
 executables on GitHub for every push. Pushing a tag such as `v1.0.0` also publishes them on the **Releases** page.
 
 ## Documentation
+- [docs/user_guide/DegreeTracker_User_Guide.pdf](docs/user_guide/DegreeTracker_User_Guide.pdf): the **User Guide** for advisors, a full advising session step by step with screenshots (also shipped in every download, with practice files in `samples/`)
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): every file, the MySQL schema, workflows and how the features connect
 - [docs/MENTOR_QUICKSTART.md](docs/MENTOR_QUICKSTART.md): a 5-minute tour for reviewers
 
